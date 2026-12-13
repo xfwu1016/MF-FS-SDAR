@@ -190,10 +190,10 @@ def leukemia():
     (OUT/'leukemia_metadata.json').write_text(json.dumps(meta,indent=2),encoding='utf-8')
     print(pd.DataFrame(results).to_string(index=False),flush=True)
 
-def network():
+def network(sizes=(40,80)):
     global CONTEXT
     rows=[]; grid=[]
-    for p in (40,80):
+    for p in sizes:
         for rep in range(5):
             seed=SEED+rep; model=make_cov_only_model(p,seed)
             X1,X2=sample_data(100,100,model,seed+100); V1,V2=sample_data(100,100,model,seed+200)

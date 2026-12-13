@@ -143,6 +143,8 @@ def matrix_ppa(
         if t % store_every == 0:
             step = math.sqrt(norm(Dn - D, "fro") ** 2 + norm(Zn - Z, "fro") ** 2 + norm(Un - U, "fro") ** 2)
             feasibility = max(0.0, float(np.max(np.abs(LDn - B))) - lam)
+            if return_state and len(hist) >= 2001:
+                hist = hist[::10]  # Bound diagnostic storage, still test every update.
             hist.append((t + 1, step, feasibility, float(np.sum(np.abs(Dn)))))
             if step < tol and feasibility < tol:
                 objective_ok = objective_tol is None or _dantzig_solver_diagnostics(Dn,-Un,S1,S2,B,lam)[1] <= objective_tol
@@ -180,6 +182,8 @@ def vector_ppa(
         un = u - (mu / 2.0) * (2.0 * r - r_prev)
         step = math.sqrt(norm(bn - beta) ** 2 + norm(zn - z) ** 2 + norm(un - u) ** 2)
         feasibility = max(0.0, float(np.max(np.abs(A @ bn - b))) - lam)
+        if return_state and len(hist) >= 2001:
+            hist = hist[::10]  # Bound diagnostic storage, still test every update.
         hist.append((t + 1, step, feasibility, float(np.sum(np.abs(bn)))))
         beta, z, u, r_prev = bn, zn, un, r
         if step < tol and feasibility < tol:
