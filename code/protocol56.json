@@ -1,0 +1,36 @@
+{
+  "revision": 56,
+  "purpose": "Evaluate the operational meaning of coefficient mass for rounding of quadratic products before score accumulation.",
+  "frozen_before_new_outcomes": true,
+  "simulation": {
+    "generator": "run_experiments.make_cov_only_model",
+    "p": 20,
+    "training_per_class": 40,
+    "validation_per_class": 500,
+    "test_per_class": 1000,
+    "replication_seeds": [56000,56001,56002,56003,56004,56005,56006,56007,56008,56009,56010,56011,56012,56013,56014,56015,56016,56017,56018,56019],
+    "sample_seed_offsets": [1000,2000,3000],
+    "tuning_multipliers": [0.5,1.0,2.0],
+    "lambda": "c sqrt(log(p)/40); all levels reported, no winner selected",
+    "scaling": "divide each feature by pooled training standard deviation; zero population means fixed by the covariance-only generator",
+    "Dantzig_solver": "symmetric linear-programming reference, explicit feasibility and primal-dual diagnostics",
+    "Dtrace_solver": "matrix-free accelerated proximal gradient, mapping <=1e-10, cap 200000",
+    "threshold": "maximize validation balanced accuracy using inherited tune_threshold_low, then freeze",
+    "scope": "estimator comparison; reference LP fits never replace principal PPA endpoints"
+  },
+  "rounding": {
+    "fractional_bits": [2,4,6,8],
+    "rule": "round each unique centered quadratic product to nearest multiple of 2^(-b), with sufficient integer range and no clipping",
+    "coefficients_and_other_score_terms": "retain double precision to isolate product rounding",
+    "bound": "2^(-b-1) times entrywise matrix L1 norm",
+    "certificate": "absolute full-precision decision margin exceeds rounding bound",
+    "metrics": ["entrywise_mass","coefficient_bound","score_mae","score_rmse","score_max_error","label_flip_rate","balanced_accuracy","certified_fraction"],
+    "claims": "software emulation, not a hardware measurement; minimization applies to the rounding bound and does not imply actual error or accuracy superiority"
+  },
+  "application_checks": {
+    "leukemia": "both published frozen classifiers, same preprocessing and thresholds; retain capped PPA status",
+    "released_ai4i": "published frozen PPA classifier plus D-trace at the same selected lambda, common beta and preprocessing, D-trace threshold selected using validation only",
+    "historical_five_matched_cases": "all five saved LP and D-trace reference pairs, fresh validation and test draws at seed offsets 20000 and 30000"
+  },
+  "reporting": "retain all cases, zero fits, failures and ties; paired means and descriptive SE across independent simulation replications, no outcome-dependent extension"
+}

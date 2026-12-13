@@ -1,0 +1,18 @@
+{
+  "revision": 57,
+  "purpose": "Check sensitivity to where rounding occurs and distinguish sensitivity from prediction or deployment gains",
+  "design_status": "Post-revision sensitivity check using every saved R56 case; no refitting, threshold tuning or case selection",
+  "rounding": "Round each standardized input coordinate to nearest multiple of delta=2**(-b), b=2,4,6,8, before both quadratic and linear score terms; keep coefficients/centering/offset/accumulation double, no clipping",
+  "groups": "All 20 simulations at all three tolerances; all five earlier matched p40 pairs; both application pairs",
+  "reported_metrics": [
+    "score_mae",
+    "flip_rate",
+    "balanced_accuracy",
+    "full_balanced_accuracy",
+    "observed_guard_acceptance",
+    "bound_violations"
+  ],
+  "guard": "For w=X-m1, h=round(X)-X and eps=delta/2, B=|D|1*(2*||w||inf*eps+eps**2)+2*||beta||1*eps; observable version uses ||round(X)-m1||inf",
+  "additional_descriptive_check": "From R56 product-rounding coverage means only, report first tested b achieving mean acceptance >=99%; this is post-hoc summary, not a validation-selected precision policy",
+  "scope": "Probe the original product-only scenario, not demonstrate hardware speed, energy or universal estimator superiority"
+}

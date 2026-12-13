@@ -1,0 +1,16 @@
+# Measured rerun environment: Python 3.12.16, Windows 10 x64
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.0.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+threadpoolctl==3.8.0
+joblib==1.6.0
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+pyparsing==3.3.3
+python-dateutil==4.0.0
+pillow==13.0.0
+packaging==26.4

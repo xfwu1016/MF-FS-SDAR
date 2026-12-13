@@ -1,0 +1,8 @@
+{
+  "purpose": "Make the rounding certificate executable without evaluating the full-precision score first.",
+  "timing": "Added before inspecting numerical outcome summaries. Original frozen metrics and settings are retained.",
+  "additional_metric": "observable_certified_fraction",
+  "rule": "Accept the rounded-score decision when its absolute distance to the threshold exceeds delta*entrywise_mass/2; otherwise recompute the quadratic products in double precision.",
+  "verification": "Recompute rounded and full scores from saved coefficients and test inputs, verify every accepted decision equals its full-precision counterpart, and report all cases and all four precisions.",
+  "interpretation": "Fallback frequency is a software operation-count proxy. No hardware time, energy or storage saving is asserted."
+}

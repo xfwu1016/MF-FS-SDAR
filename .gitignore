@@ -1,0 +1,16 @@
+runs/
+results/
+data/
+frozen_inputs/
+__pycache__/
+*.pyc
+.venv/
+*.npz
+*.npy
+*.csv
+*.log
+figures/
+MANIFEST.sha256
+NUMERICAL_README.txt
+*.zip
+*.bz2
